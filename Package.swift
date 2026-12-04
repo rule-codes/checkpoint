@@ -13,11 +13,6 @@ let package = Package(
     ],
     products: [
         .library(name: "Checkpoint", targets: ["Checkpoint"]),
-
-        .library(
-            name: "Checkpoint Foundation Integration",
-            targets: ["Checkpoint Foundation Integration"]
-        ),
         .library(name: "Checkpoint Test Support", targets: ["Checkpoint Test Support"]),
     ],
     dependencies: [],
@@ -28,13 +23,6 @@ let package = Package(
             path: "Sources/Checkpoint"
         ),
 
-        .target(
-            name: "Checkpoint Foundation Integration",
-            dependencies: [
-                .target(name: "Checkpoint")
-            ],
-            path: "Sources/Checkpoint Foundation Integration"
-        ),
         .target(
             name: "Checkpoint Test Support",
             dependencies: [

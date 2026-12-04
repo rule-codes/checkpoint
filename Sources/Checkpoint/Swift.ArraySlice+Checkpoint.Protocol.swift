@@ -1,4 +1,4 @@
-extension Swift.Substring: Restorable {
+extension Swift.ArraySlice: Checkpoint.`Protocol` {
     public var checkpoint: Checkpoint { Checkpoint(self) }
     public mutating func seek(to checkpoint: Checkpoint) { self = checkpoint.input }
 }

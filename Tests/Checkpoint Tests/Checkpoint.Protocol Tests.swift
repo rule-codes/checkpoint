@@ -2,9 +2,9 @@ public import Checkpoint
 import Checkpoint_Test_Support
 import Testing
 
-enum `Restorable Tests` {}
+enum `Checkpoint.Protocol Tests` {}
 
-extension `Restorable Tests` {
+extension `Checkpoint.Protocol Tests` {
     @Suite
     struct `Checkpoints restore state after mutation` {
 
@@ -46,9 +46,9 @@ extension `Restorable Tests` {
     }
 }
 
-extension Int: Restorable {}
+extension Int: Checkpoint.`Protocol` {}
 
-private struct Counter: Restorable {
+private struct Counter: Checkpoint.`Protocol` {
 
     private(set) var count = 0
 }

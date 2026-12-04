@@ -5,7 +5,7 @@ public enum RestorableLaws {}
 extension RestorableLaws {
 
     @inlinable
-    public static func seekToCurrentIsIdentity<S: Restorable & ~Copyable, O: Equatable>(
+    public static func seekToCurrentIsIdentity<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
         _ state: inout S,
         observe: (borrowing S) -> O
     ) -> Bool {
@@ -16,7 +16,7 @@ extension RestorableLaws {
     }
 
     @inlinable
-    public static func checkpointRestoresAcrossMutation<S: Restorable & ~Copyable, O: Equatable>(
+    public static func checkpointRestoresAcrossMutation<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
         _ state: inout S,
         mutate: (inout S) -> Void,
         observe: (borrowing S) -> O
