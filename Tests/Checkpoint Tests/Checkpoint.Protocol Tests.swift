@@ -21,6 +21,18 @@ extension `Checkpoint.Protocol Tests` {
         }
 
         @Test
+        func `a substring's UTF-8 view returns to its checkpoint`() {
+            var view = Substring("parse").utf8
+            let mark = view.checkpoint
+
+            view.removeFirst(2)
+            #expect(Array(view) == Array("rse".utf8))
+
+            view.seek(to: mark)
+            #expect(Array(view) == Array("parse".utf8))
+        }
+
+        @Test
         func `seek to current checkpoint is the identity`() {
             var counter = Counter()
             counter.increment()
