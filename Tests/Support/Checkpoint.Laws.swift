@@ -1,11 +1,14 @@
 public import Checkpoint
 
-public enum RestorableLaws {}
+extension Checkpoint {
 
-extension RestorableLaws {
+    public enum Laws {}
+}
+
+extension Checkpoint.Laws {
 
     @inlinable
-    public static func seekToCurrentIsIdentity<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
+    public static func identity<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
         _ state: inout S,
         observe: (borrowing S) -> O
     ) -> Bool {
@@ -16,9 +19,9 @@ extension RestorableLaws {
     }
 
     @inlinable
-    public static func checkpointRestoresAcrossMutation<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
+    public static func restore<S: Checkpoint.`Protocol` & ~Copyable, O: Equatable>(
         _ state: inout S,
-        mutate: (inout S) -> Void,
+        after mutate: (inout S) -> Void,
         observe: (borrowing S) -> O
     ) -> Bool {
         let before = observe(state)

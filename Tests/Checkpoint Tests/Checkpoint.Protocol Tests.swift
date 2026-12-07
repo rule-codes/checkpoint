@@ -38,7 +38,7 @@ extension `Checkpoint.Protocol Tests` {
             counter.increment()
 
             #expect(
-                RestorableLaws.seekToCurrentIsIdentity(&counter) { $0.count }
+                Checkpoint.Laws.identity(&counter) { $0.count }
             )
         }
 
@@ -48,9 +48,9 @@ extension `Checkpoint.Protocol Tests` {
             counter.increment()
 
             #expect(
-                RestorableLaws.checkpointRestoresAcrossMutation(
+                Checkpoint.Laws.restore(
                     &counter,
-                    mutate: { $0.increment() },
+                    after: { $0.increment() },
                     observe: { $0.count }
                 )
             )
