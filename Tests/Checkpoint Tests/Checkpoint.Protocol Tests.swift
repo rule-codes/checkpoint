@@ -21,25 +21,11 @@ extension `Checkpoint.Protocol Tests` {
         }
 
         @Test
-        func `a substring's UTF-8 view returns to its checkpoint`() {
-            var view = Substring("parse").utf8
-            let mark = view.checkpoint
-
-            view.removeFirst(2)
-            #expect(Array(view) == Array("rse".utf8))
-
-            view.seek(to: mark)
-            #expect(Array(view) == Array("parse".utf8))
-        }
-
-        @Test
         func `seek to current checkpoint is the identity`() {
             var counter = Counter()
             counter.increment()
 
-            #expect(
-                Checkpoint.Laws.identity(&counter) { $0.count }
-            )
+            #expect(Checkpoint.Laws.identity(&counter) { $0.count })
         }
 
         @Test
@@ -54,6 +40,48 @@ extension `Checkpoint.Protocol Tests` {
                     observe: { $0.count }
                 )
             )
+        }
+
+        @Test
+        func `a checkpoint of itself is a full copy`() {
+            #expect(Checkpoint.Laws.copy(41, 7))
+        }
+    }
+
+    @Suite
+    struct `The slices of the standard library` {
+
+        static let array = [1, 2, 3, 4, 5]
+        static let string = "parse"
+
+        @Test
+        func `an array slice keeps the laws`() {
+            var slice = Self.array[1...]
+            #expect(Checkpoint.Laws.identity(&slice) { Array($0) })
+            #expect(Checkpoint.Laws.restore(&slice, after: { $0.removeFirst(2) }, observe: { Array($0) }))
+            #expect(Checkpoint.Laws.snapshot(Self.array[1...], reassigned: [9, 9][...]))
+            #expect(Checkpoint.Laws.equality(Self.array[1...], Self.array[1..<2]))
+            #expect(Checkpoint.Laws.equality(Self.array[1...], Self.array[2...]))
+        }
+
+        @Test
+        func `a substring keeps the laws`() {
+            var substring = Self.string[...]
+            #expect(Checkpoint.Laws.identity(&substring) { String($0) })
+            #expect(Checkpoint.Laws.restore(&substring, after: { $0.removeFirst(2) }, observe: { String($0) }))
+            #expect(Checkpoint.Laws.snapshot(Self.string.dropFirst(), reassigned: "other"[...]))
+            #expect(Checkpoint.Laws.equality(Self.string.dropFirst(), Self.string.dropFirst().dropLast()))
+            #expect(Checkpoint.Laws.equality(Self.string.dropFirst(), Self.string.dropFirst(2)))
+        }
+
+        @Test
+        func `a substring's UTF-8 view keeps the laws`() {
+            var view = Self.string[...].utf8
+            #expect(Checkpoint.Laws.identity(&view) { Array($0) })
+            #expect(Checkpoint.Laws.restore(&view, after: { $0.removeFirst(2) }, observe: { Array($0) }))
+            #expect(Checkpoint.Laws.snapshot(Self.string.dropFirst().utf8, reassigned: "other"[...].utf8))
+            #expect(Checkpoint.Laws.equality(Self.string.dropFirst().utf8, Self.string.dropFirst().dropLast().utf8))
+            #expect(Checkpoint.Laws.equality(Self.string.dropFirst().utf8, Self.string.dropFirst(2).utf8))
         }
     }
 }
