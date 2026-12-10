@@ -1,10 +1,40 @@
 # checkpoint
 
-Use this package when a mutable value has to be saved and later put back: a parser that tries one reading and rewinds, or a state machine that undoes a step. Start from `Checkpoint.Protocol`. A copyable type whose checkpoint is itself conforms with an empty extension, and `Swift.ArraySlice` and `Swift.Substring` already conform. To check a conformance, use `Checkpoint.Laws` from the test support library. If you also iterate the value, use cursor instead, which builds on `Checkpoint.Protocol`.
+Use this package when a mutable value has to be saved and later put back: a parser that tries one reading and rewinds, or a state machine that undoes a step.
+
+Class: atom.
+
+## Products
+
+- `Checkpoint` (library)
+- `Checkpoint Test Support` (library)
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### Checkpoint
+
+- `ArraySlice.Checkpoint` (struct)
+- `Checkpoint` (enum)
+- `Checkpoint.Protocol` (typealias)
+- `Substring.Checkpoint` (struct)
+- `Substring.UTF8View.Checkpoint` (struct)
+
+### Checkpoint_Test_Support
+
+- `Checkpoint.Laws` (enum)
 
 ## Laws
 
-- Every conformer must satisfy `Checkpoint.Laws`. Seeking to the current checkpoint changes nothing observable. Seeking to a checkpoint taken before any mutation restores what was observable when it was taken.
-- When `Checkpoint.Protocol.Checkpoint` is `Self`, the checkpoint is a full copy of the value, and seeking replaces the whole value with that copy.
-- A `Swift.ArraySlice.Checkpoint` or `Swift.Substring.Checkpoint` is a snapshot of the whole slice, bounds and contents. Seeking replaces the current slice with it, even if the slice was reassigned in between.
-- Two `Swift.ArraySlice.Checkpoint` or `Swift.Substring.Checkpoint` values are equal when their start indices are equal, whatever their contents, end index or source.
+- `Checkpoint.Laws.copy(_:_:)`
+- `Checkpoint.Laws.equality(_:_:)`
+- `Checkpoint.Laws.identity(_:observe:)`
+- `Checkpoint.Laws.restore(_:after:observe:)`
+- `Checkpoint.Laws.snapshot(_:reassigned:)`
