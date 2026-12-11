@@ -80,5 +80,35 @@
             let mark = Self.view.checkpoint
             Self.record("Substring.UTF8View.Checkpoint.==(_:_:)", expected: 0) { Benchmark.consume(mark == mark) }
         }
+
+        @Test
+        func `ArraySlice.Checkpoint.hash(into:)`() {
+            let mark = Self.slice.checkpoint
+            Self.record("ArraySlice.Checkpoint.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                mark.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
+            }
+        }
+
+        @Test
+        func `Substring.Checkpoint.hash(into:)`() {
+            let mark = Self.substring.checkpoint
+            Self.record("Substring.Checkpoint.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                mark.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
+            }
+        }
+
+        @Test
+        func `Substring.UTF8View.Checkpoint.hash(into:)`() {
+            let mark = Self.view.checkpoint
+            Self.record("Substring.UTF8View.Checkpoint.hash(into:)", expected: 0) {
+                var hasher = Hasher()
+                mark.hash(into: &hasher)
+                Benchmark.consume(hasher.finalize())
+            }
+        }
     }
 #endif
