@@ -21,3 +21,10 @@ extension ArraySlice.Checkpoint {
         hasher.combine(input.startIndex)
     }
 }
+
+extension ArraySlice.Checkpoint: Comparable {
+    @inlinable
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.input.startIndex < rhs.input.startIndex
+    }
+}

@@ -107,3 +107,33 @@ extension Counter {
         count = checkpoint
     }
 }
+
+extension `Checkpoint.Protocol Tests` {
+    @Suite
+    struct `Checkpoints of the standard library are ordered by position` {
+
+        @Test
+        func `a later array slice checkpoint is greater`() {
+            var slice = [1, 2, 3][...]
+            let first = slice.checkpoint
+            slice.removeFirst()
+            #expect(first < slice.checkpoint)
+        }
+
+        @Test
+        func `a later substring checkpoint is greater`() {
+            var substring = "parse"[...]
+            let first = substring.checkpoint
+            substring.removeFirst()
+            #expect(first < substring.checkpoint)
+        }
+
+        @Test
+        func `a later UTF-8 view checkpoint is greater`() {
+            var view = "parse"[...].utf8
+            let first = view.checkpoint
+            view.removeFirst()
+            #expect(first < view.checkpoint)
+        }
+    }
+}

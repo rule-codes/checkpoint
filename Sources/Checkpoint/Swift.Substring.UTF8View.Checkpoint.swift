@@ -21,3 +21,10 @@ extension Substring.UTF8View.Checkpoint {
         hasher.combine(input.startIndex)
     }
 }
+
+extension Substring.UTF8View.Checkpoint: Comparable {
+    @inlinable
+    public static func < (lhs: Self, rhs: Self) -> Bool {
+        lhs.input.startIndex < rhs.input.startIndex
+    }
+}
