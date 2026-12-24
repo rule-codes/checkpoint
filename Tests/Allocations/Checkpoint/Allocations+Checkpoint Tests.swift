@@ -39,12 +39,6 @@
         }
 
         @Test
-        func `ArraySlice.Checkpoint.==(_:_:)`() {
-            let mark = Self.slice.checkpoint
-            Self.record("ArraySlice.Checkpoint.==(_:_:)", expected: 0) { Benchmark.consume(mark == mark) }
-        }
-
-        @Test
         func `Swift.Substring.seek(to:)`() {
             var substring = Self.substring
             let mark = Self.substring.checkpoint
@@ -52,12 +46,6 @@
                 substring.seek(to: mark)
                 Benchmark.consume(substring)
             }
-        }
-
-        @Test
-        func `Substring.Checkpoint.==(_:_:)`() {
-            let mark = Self.substring.checkpoint
-            Self.record("Substring.Checkpoint.==(_:_:)", expected: 0) { Benchmark.consume(mark == mark) }
         }
 
         @Test
@@ -76,37 +64,27 @@
         }
 
         @Test
-        func `Substring.UTF8View.Checkpoint.==(_:_:)`() {
-            let mark = Self.view.checkpoint
-            Self.record("Substring.UTF8View.Checkpoint.==(_:_:)", expected: 0) { Benchmark.consume(mark == mark) }
-        }
-
-        @Test
-        func `ArraySlice.Checkpoint.hash(into:)`() {
-            let mark = Self.slice.checkpoint
-            Self.record("ArraySlice.Checkpoint.hash(into:)", expected: 0) {
-                var hasher = Hasher()
-                mark.hash(into: &hasher)
-                Benchmark.consume(hasher.finalize())
+        func `Checkpoint.Snapshot.==(_:_:)`() {
+            let slice = Self.slice.checkpoint
+            let substring = Self.substring.checkpoint
+            let view = Self.view.checkpoint
+            Self.record("Checkpoint.Snapshot.==(_:_:)", expected: 0) {
+                Benchmark.consume(slice == slice)
+                Benchmark.consume(substring == substring)
+                Benchmark.consume(view == view)
             }
         }
 
         @Test
-        func `Substring.Checkpoint.hash(into:)`() {
-            let mark = Self.substring.checkpoint
-            Self.record("Substring.Checkpoint.hash(into:)", expected: 0) {
+        func `Checkpoint.Snapshot.hash(into:)`() {
+            let slice = Self.slice.checkpoint
+            let substring = Self.substring.checkpoint
+            let view = Self.view.checkpoint
+            Self.record("Checkpoint.Snapshot.hash(into:)", expected: 0) {
                 var hasher = Hasher()
-                mark.hash(into: &hasher)
-                Benchmark.consume(hasher.finalize())
-            }
-        }
-
-        @Test
-        func `Substring.UTF8View.Checkpoint.hash(into:)`() {
-            let mark = Self.view.checkpoint
-            Self.record("Substring.UTF8View.Checkpoint.hash(into:)", expected: 0) {
-                var hasher = Hasher()
-                mark.hash(into: &hasher)
+                slice.hash(into: &hasher)
+                substring.hash(into: &hasher)
+                view.hash(into: &hasher)
                 Benchmark.consume(hasher.finalize())
             }
         }

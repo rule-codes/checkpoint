@@ -1,28 +1,32 @@
-extension Swift.ArraySlice {
+extension Checkpoint {
 
     @frozen
-    public struct Checkpoint: Hashable {
+    public struct Snapshot<Input: Swift::Collection> {
         @usableFromInline
-        internal let input: Swift::ArraySlice<Element>
+        internal let input: Input
 
         @usableFromInline
-        internal init(_ input: Swift::ArraySlice<Element>) { self.input = input }
+        internal init(_ input: Input) { self.input = input }
     }
 }
 
-extension ArraySlice.Checkpoint {
+extension Checkpoint.Snapshot: Sendable where Input: Sendable {}
+
+extension Checkpoint.Snapshot: Equatable {
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.input.startIndex == rhs.input.startIndex
     }
+}
 
+extension Checkpoint.Snapshot: Hashable where Input.Index: Hashable {
     @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(input.startIndex)
     }
 }
 
-extension ArraySlice.Checkpoint: Comparable {
+extension Checkpoint.Snapshot: Comparable {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.input.startIndex < rhs.input.startIndex
