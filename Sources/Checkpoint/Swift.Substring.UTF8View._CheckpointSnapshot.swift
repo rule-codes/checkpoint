@@ -1,32 +1,30 @@
-extension Checkpoint {
+extension Swift.Substring.UTF8View {
 
     @frozen
-    public struct Snapshot<Input: Swift::Collection> {
+    public struct _CheckpointSnapshot: Hashable {
         @usableFromInline
-        internal let input: Input
+        internal let input: Swift::Substring.UTF8View
 
         @usableFromInline
-        internal init(_ input: Input) { self.input = input }
+        internal init(_ input: Swift::Substring.UTF8View) { self.input = input }
     }
 }
 
-extension Checkpoint.Snapshot: Sendable where Input: Sendable {}
+extension Substring.UTF8View._CheckpointSnapshot: Sendable {}
 
-extension Checkpoint.Snapshot: Equatable {
+extension Substring.UTF8View._CheckpointSnapshot {
     @inlinable
     public static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.input.startIndex == rhs.input.startIndex
     }
-}
 
-extension Checkpoint.Snapshot: Hashable where Input.Index: Hashable {
     @inlinable
     public func hash(into hasher: inout Hasher) {
         hasher.combine(input.startIndex)
     }
 }
 
-extension Checkpoint.Snapshot: Comparable {
+extension Substring.UTF8View._CheckpointSnapshot: Comparable {
     @inlinable
     public static func < (lhs: Self, rhs: Self) -> Bool {
         lhs.input.startIndex < rhs.input.startIndex

@@ -1,6 +1,6 @@
 extension Swift.Substring: Checkpoint.`Protocol` {
     @_implements(_CheckpointProtocol,Checkpoint)
-    public typealias _CheckpointSnapshot = Checkpoint::Checkpoint.Snapshot<Self>
+    public typealias _CheckpointWitness = _CheckpointSnapshot
 
     @_disfavoredOverload
     @inlinable
