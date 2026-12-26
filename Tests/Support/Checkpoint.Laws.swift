@@ -2,7 +2,6 @@ public import Checkpoint
 
 extension Checkpoint {
 
-    @frozen
     public enum Laws {}
 }
 

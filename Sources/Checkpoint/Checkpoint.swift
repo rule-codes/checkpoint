@@ -1,4 +1,3 @@
-@frozen
 public enum Checkpoint {}
 
 extension Checkpoint {
