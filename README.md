@@ -29,11 +29,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ### Checkpoint
 
-- `ArraySlice.Checkpoint` (struct)
 - `Checkpoint` (enum)
 - `Checkpoint.Protocol` (typealias)
-- `Substring.Checkpoint` (struct)
-- `Substring.UTF8View.Checkpoint` (struct)
 
 ### Checkpoint_Test_Support
 
