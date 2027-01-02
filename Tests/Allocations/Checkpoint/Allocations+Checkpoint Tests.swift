@@ -45,6 +45,27 @@
         }
 
         @Test
+        func `ArraySlice._CheckpointSnapshot.<(_:_:)`() {
+            let earlier = Self.slice.checkpoint
+            let later = Self.slice.dropFirst().checkpoint
+            Self.record("ArraySlice._CheckpointSnapshot.<(_:_:)", expected: 0) { Benchmark.consume(earlier < later) }
+        }
+
+        @Test
+        func `Substring._CheckpointSnapshot.<(_:_:)`() {
+            let earlier = Self.substring.checkpoint
+            let later = Self.substring.dropFirst().checkpoint
+            Self.record("Substring._CheckpointSnapshot.<(_:_:)", expected: 0) { Benchmark.consume(earlier < later) }
+        }
+
+        @Test
+        func `Substring.UTF8View._CheckpointSnapshot.<(_:_:)`() {
+            let earlier = Self.view.checkpoint
+            let later = Self.view.dropFirst().checkpoint
+            Self.record("Substring.UTF8View._CheckpointSnapshot.<(_:_:)", expected: 0) { Benchmark.consume(earlier < later) }
+        }
+
+        @Test
         func `Swift.Substring.seek(to:)`() {
             var substring = Self.substring
             let mark = Self.substring.checkpoint
